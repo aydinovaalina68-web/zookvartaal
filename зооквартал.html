@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Зооквартал Грум — Студия груминга в Саратове</title>
+    <meta charset="UTF-8">
+    <!-- PROTECTED: meta type -->
+    <meta name="type" value="app" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Зооквартал Грум — Студия груминга в Саратове">
+    <meta property="og:description" content="Профессиональный груминг для собак и кошек в Саратове на ул. Рахова 64/70.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --cream: #f7f7f7;
+            --warm-white: #ffffff;
+            --brown: #1a1a1a;
+            --brown-light: #444444;
+            --accent: #e8799a;
+            --accent-light: #fce8ef;
+            --text: #1a1a1a;
+            --text-muted: #777777;
+            --border: #e0e0e0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--brown); }
+
+        .nav-cta {
+            background: var(--brown);
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 40px 60px;
+            gap: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-light);
+            color: var(--brown);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 28px;
+        }
+
+        .hero-badge i { color: var(--accent); }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--brown);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--brown);
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--brown);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: border-color 0.25s, color 0.25s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-img-wrap {
+            width: 460px;
+            height: 520px;
+            border-radius: 220px 220px 160px 160px;
+            background: linear-gradient(160deg, var(--accent-light) 0%, #f5c6d8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-dog-icon {
+            font-size: 11rem;
+            color: var(--accent);
+            opacity: 0.35;
+        }
+
+        .hero-float {
+            position: absolute;
+            background: #fff;
+            border-radius: 16px;
+            padding: 14px 20px;
+            box-shadow: 0 8px 32px rgba(92,61,46,0.12);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-float-1 { bottom: 60px; left: -30px; }
+        .hero-float-2 { top: 80px; right: -20px; }
+
+        .hero-float i { color: var(--accent); font-size: 1.4rem; }
+
+        .hero-float-text strong {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        .hero-float-text span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* STATS */
+        .stats {
+            background: #1a1a1a;
+            padding: 60px 40px;
+        }
+
+        .stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.65);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* SERVICES */
+        .section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--brown);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            line-height: 1.7;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px 32px;
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+            cursor: default;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(92,61,46,0.1);
+            border-color: var(--accent-light);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--accent-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .service-icon i { color: var(--accent); font-size: 1.4rem; }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+
+        .service-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .service-price span {
+            font-size: 0.82rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* WHY */
+        .why-section {
+            background: var(--warm-white);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 100px 40px;
+        }
+
+        .why-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .why-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .why-card {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .why-card:first-child {
+            grid-column: 1 / -1;
+            background: #1a1a1a;
+            border-color: #1a1a1a;
+        }
+
+        .why-card:first-child i { color: var(--accent); }
+        .why-card:first-child h4 { color: #fff; }
+        .why-card:first-child p { color: rgba(255,255,255,0.6); }
+
+        .why-card i { font-size: 1.8rem; color: var(--accent); margin-bottom: 14px; display: block; }
+
+        .why-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .why-content .section-sub { margin-bottom: 36px; }
+
+        .why-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .why-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .why-list li i {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* REVIEWS */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px 28px;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 18px;
+        }
+
+        .review-stars i { color: var(--accent); font-size: 0.9rem; }
+
+        .review-text {
+            font-size: 0.93rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--brown);
+            font-size: 1rem;
+        }
+
+        .review-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--brown);
+        }
+
+        .review-pet {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* BOOKING */
+        .booking-section {
+            background: #1a1a1a;
+            padding: 100px 40px;
+        }
+
+        .booking-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .booking-info .section-title { color: #fff; }
+        .booking-info .section-sub { color: rgba(255,255,255,0.6); margin-bottom: 40px; max-width: 100%; }
+        .booking-info { text-align: center; }
+        .booking-info .contact-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .booking-info .contact-item { background: rgba(255,255,255,0.06); border-radius: 16px; padding: 20px 24px; justify-content: flex-start; }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+        }
+
+        .contact-item i {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .booking-form {
+            background: var(--cream);
+            border-radius: 28px;
+            padding: 44px 40px;
+        }
+
+        .booking-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 7px;
+            letter-spacing: 0.02em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 18px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+            appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 90px; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--brown);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.2s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-submit:hover { background: var(--accent); transform: translateY(-2px); }
+
+        /* SUCCESS */
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-msg i { font-size: 2.5rem; color: var(--accent); margin-bottom: 12px; display: block; }
+        .success-msg p { color: var(--brown); font-weight: 600; font-size: 1rem; }
+
+        /* FOOTER */
+        footer {
+            background: #111111;
+            padding: 60px 40px 36px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 32px;
+        }
+
+        .footer-brand .nav-logo { display: inline-flex; }
+        .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 280px; }
+
+        .footer-col h5 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 18px;
+        }
+
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+        .footer-col ul a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            transition: color 0.2s;
+        }
+
+        .footer-col ul a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-copy {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .footer-socials a:hover { background: var(--accent); color: #fff; }
+
+        /* SOCIALS SECTION */
+        .socials-section {
+            padding: 100px 40px;
+            background: var(--cream);
+        }
+
+        .socials-inner {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .socials-inner .section-title { text-align: center; }
+        .socials-inner .section-sub { text-align: center; margin-left: auto; margin-right: auto; margin-bottom: 48px; }
+
+        .socials-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 32px 28px;
+            border-radius: 24px;
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        .social-card--vk {
+            background: #f0f4ff;
+            border-color: #d0dcff;
+        }
+
+        .social-card--vk:hover {
+            border-color: #4a76c8;
+        }
+
+        .social-card--inst {
+            background: #fff3f7;
+            border-color: #ffd6e5;
+        }
+
+        .social-card--inst:hover {
+            border-color: var(--accent);
+        }
+
+        .social-card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .social-card--vk .social-card-icon {
+            background: #4a76c8;
+            color: #fff;
+        }
+
+        .social-card--inst .social-card-icon {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: #fff;
+        }
+
+        .social-card-body {
+            flex: 1;
+        }
+
+        .social-card-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 3px;
+        }
+
+        .social-card--vk .social-card-handle { color: #4a76c8; }
+        .social-card--inst .social-card-handle { color: #cc2366; }
+
+        .social-card-handle {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .social-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .social-card-arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+
+        .social-card--vk .social-card-arrow { background: #d0dcff; color: #4a76c8; }
+        .social-card--inst .social-card-arrow { background: #ffd6e5; color: #cc2366; }
+
+        .social-card:hover .social-card-arrow { transform: translateX(4px); }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; text-align: center; }
+            .hero p { margin: 0 auto 40px; }
+            .hero-actions { justify-content: center; }
+            .hero-visual { display: none; }
+            .stats-inner { grid-template-columns: repeat(2, 1fr); }
+            .section { padding: 70px 24px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .why-section { padding: 70px 24px; }
+            .why-inner { grid-template-columns: 1fr; gap: 48px; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .booking-section { padding: 70px 24px; }
+            .socials-section { padding: 70px 24px; }
+            .socials-cards { grid-template-columns: 1fr; }
+            .social-card { padding: 24px 20px; }
+            .booking-inner { grid-template-columns: 1fr; }
+            .booking-info .contact-items { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+        <a href="#" class="nav-logo">
+            <img src="https://storage.yandexcloud.net/timenote/tmp/ddd4fbc927ce0a5803feae1552d8f04e3f6a264a49ac31f9247c3b1fa30ab6c3.jpg" alt="Зооквартал">
+        </a>
+    <ul class="nav-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#why">О нас</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#booking" class="nav-cta">Записаться</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section>
+    <div class="hero">
+        <div class="hero-content">
+                <div class="hero-badge">
+                <i class="fa-solid fa-star"></i>
+                Рейтинг 5.0 · более 1200 довольных питомцев · Саратов
+            </div>
+            <h1>Груминг с <span>заботой</span> и любовью</h1>
+            <p>Профессиональный уход за вашим питомцем в уютной студии. Стрижка, купание, SPA-процедуры — всё для красоты и здоровья вашего любимца.</p>
+            <div class="hero-actions">
+                <div class="btn-primary" style="cursor: default; background: var(--accent); pointer-events: none;">
+                    <i class="fa-solid fa-phone"></i>
+                    Запись по номеру +7 (937) 814-84-77
+                </div>
+                <a href="#services" class="btn-outline">
+                    <i class="fa-solid fa-list"></i>
+                    Наши услуги
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-img-wrap">
+                <i class="fa-solid fa-dog hero-dog-icon"></i>
+            </div>
+            <div class="hero-float hero-float-1">
+                <i class="fa-solid fa-scissors"></i>
+                <div class="hero-float-text">
+                    <strong>Стрижка готова!</strong>
+                    <span>Барсик выглядит отлично</span>
+                </div>
+            </div>
+            <div class="hero-float hero-float-2">
+                <i class="fa-solid fa-heart"></i>
+                <div class="hero-float-text">
+                    <strong>Бережный уход</strong>
+                    <span>Без стресса для питомца</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <div class="section-tag">Услуги</div>
+    <h2 class="section-title">Всё для вашего питомца</h2>
+    <p class="section-sub">Предлагаем полный спектр грумерских услуг для собак и кошек любых пород и размеров.</p>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
+            <h3>Стрижка и моделирование</h3>
+            <p>Профессиональная стрижка по стандарту породы или авторская модельная стрижка. Используем только безопасные инструменты.</p>
+
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-shower"></i></div>
+            <h3>Купание и сушка</h3>
+            <p>Мягкие профессиональные шампуни, кондиционеры и бальзамы. Тщательная сушка и расчёсывание после купания.</p>
+
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-spa"></i></div>
+            <h3>SPA-уход</h3>
+            <p>Маски для шерсти, увлажняющие обёртывания, аромапроцедуры. Ваш питомец выйдет обновлённым и сияющим.</p>
+
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+            <h3>Уход за когтями</h3>
+            <p>Стрижка и шлифовка когтей, обработка подушечек лап. Безболезненно и аккуратно для любого темперамента.</p>
+
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-box-open"></i></div>
+            <h3>Комплексный пакет</h3>
+            <p>Купание + стрижка + уход за когтями + чистка ушей. Полное преображение вашего питомца за один визит.</p>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY -->
+<div class="why-section" id="why">
+    <div class="why-inner">
+        <div class="why-visual">
+            <div class="why-card">
+                <i class="fa-solid fa-award"></i>
+                <h4>Сертифицированные мастера</h4>
+                <p>Мастера с многолетним опытом работы — знают особенности каждой породы</p>
+            </div>
+            <div class="why-card">
+                <i class="fa-solid fa-leaf"></i>
+                <h4>Эко-косметика</h4>
+                <p>Только натуральные и гипоаллергенные средства для ухода</p>
+            </div>
+            <div class="why-card">
+                <i class="fa-solid fa-clock"></i>
+                <h4>Без ожидания</h4>
+                <p>Точное соблюдение времени записи — ценим ваше время</p>
+            </div>
+        </div>
+        <div class="why-content">
+            <div class="section-tag">Почему мы</div>
+            <h2 class="section-title">Доверие, которое зарабатывается</h2>
+            <p class="section-sub">Мы создали студию, в которой питомцы чувствуют себя комфортно, а хозяева — уверенно.</p>
+            <ul class="why-list">
+                <li>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Индивидуальный подход к каждому питомцу с учётом породы, возраста и характера
+                </li>
+                <li>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Работаем без клеток — питомец всегда под наблюдением мастера
+                </li>
+                <li>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Фото до и после — вы видите результат работы
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Удобная запись онлайн в любое время суток
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+    <div class="section-tag">Отзывы</div>
+    <h2 class="section-title">Что говорят наши клиенты</h2>
+    <p class="section-sub">Более 500 отзывов с оценкой 5 звёзд на Яндекс.Картах и Google.</p>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">«Привожу своего шпица Пуговку в эту студию. Мастера — просто волшебники! Пуговка всегда выходит красавицей, и что важно — без стресса. Очень рекомендую!»</p>
+            <div class="review-author">
+                <div class="review-avatar">А</div>
+                <div>
+                    <div class="review-name">Анна Соколова</div>
+                    <div class="review-pet">Шпиц Пуговка</div>
+                </div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">«Наконец-то нашли студию, где не боится наш нервный кот Граф. Мастер работает очень спокойно и терпеливо. Результат превзошёл ожидания!»</p>
+            <div class="review-author">
+                <div class="review-avatar">М</div>
+                <div>
+                    <div class="review-name">Михаил Петров</div>
+                    <div class="review-pet">Мейн-кун Граф</div>
+                </div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">«SPA-уход для нашей лабрадорши — это что-то невероятное. Шерсть стала блестящей, мягкой. Записываемся каждый месяц. Спасибо команде Зооквартал Грум!»</p>
+            <div class="review-author">
+                <div class="review-avatar">Е</div>
+                <div>
+                    <div class="review-name">Елена Новикова</div>
+                    <div class="review-pet">Лабрадор Карамель</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOCIALS -->
+<div class="socials-section">
+    <div class="socials-inner">
+        <div class="section-tag" style="text-align:center;">Мы в соцсетях</div>
+        <h2 class="section-title" style="text-align:center;">Следите за нами</h2>
+        <p class="section-sub" style="text-align:center; margin-left:auto; margin-right:auto;">Публикуем работы, акции и милые фото питомцев — подписывайтесь, чтобы не пропустить!</p>
+        <div class="socials-cards">
+            <a href="https://vk.com/club237114829" target="_blank" rel="noopener" class="social-card social-card--vk">
+                <div class="social-card-icon">
+                    <i class="fa-brands fa-vk"></i>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-card-name">ВКонтакте</div>
+                    <div class="social-card-handle">vk.com/club237114829</div>
+                    <div class="social-card-desc">Новости студии, акции, фото работ и отзывы клиентов</div>
+                </div>
+                <div class="social-card-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+            <a href="https://www.instagram.com/zookvartal_groom?igsh=MWdudmhqeDJzdWF6Nw%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-card social-card--inst">
+                <div class="social-card-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-card-name">Instagram</div>
+                    <div class="social-card-handle">@zookvartal_groom</div>
+                    <div class="social-card-desc">Красивые фото до и после, истории питомцев и вдохновение</div>
+                </div>
+                <div class="social-card-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- BOOKING -->
+<div class="booking-section" id="booking">
+    <div class="booking-inner">
+        <div class="booking-info">
+            <div class="section-tag" style="color: var(--accent);">Запись</div>
+            <h2 class="section-title">Записывайтесь удобным способом</h2>
+            <p class="section-sub">Свяжитесь с нами любым удобным способом — мы всегда на связи и готовы подобрать удобное время.</p>
+            <div class="contact-items">
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    +7 (937) 814-84-77
+                </div>
+                <div class="contact-item">
+                    <i class="fa-brands fa-vk"></i>
+                    VK и Instagram
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    г. Саратов, ул. Рахова 64/70
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-clock"></i>
+                    Пн–Вс: 8:00 — 20:00
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo" style="margin-bottom:16px;">
+                    <img src="https://storage.yandexcloud.net/timenote/tmp/ddd4fbc927ce0a5803feae1552d8f04e3f6a264a49ac31f9247c3b1fa30ab6c3.jpg" alt="Зооквартал" style="height:48px;mix-blend-mode:screen;filter:brightness(1.1) contrast(1.1);">
+                </a>
+                <p>Профессиональный груминг для собак и кошек в Саратове. Красота и здоровье вашего питомца — наш главный приоритет.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Услуги</h5>
+                <ul>
+                    <li><a href="#services">Стрижка</a></li>
+                    <li><a href="#services">Купание</a></li>
+                    <li><a href="#services">SPA-уход</a></li>
+                    <li><a href="#services">Комплекс</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Студия</h5>
+                <ul>
+                    <li><a href="#why">О нас</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#booking">Запись</a></li>
+                    <li><a href="#">Акции</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 Зооквартал Грум. Все права защищены.</div>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-vk"></i></a>
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Smooth nav highlight
+    const sections = document.querySelectorAll('section, div[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+            if (s.id && window.scrollY >= s.offsetTop - 100) current = s.id;
+        });
+        navLinks.forEach(a => {
+            a.style.color = '';
+            if (a.getAttribute('href') === '#' + current) a.style.color = 'var(--brown)';
+        });
+    });
+</script>
+</body>
+</html>
